@@ -1,0 +1,30 @@
+import random
+
+options = ('Rock', 'Paper', 'Scissors')
+
+score_bot = 0
+score_human = 0
+playing = True
+
+while playing:
+    computer = random.choice(options) 
+    print("Rock Paper Scissors shot!")
+    human = input("I choose: ")
+
+    if human == "q":
+        print(f"Computer Score: {score_bot} -- Human Score: {score_human}")
+        break
+    elif computer == human:
+        print("Draw")
+    elif (computer == "Rock" and human == "Scissors") or \
+         (computer == "Scissors" and human == "Paper") or \
+         (computer == "Paper" and human == "Rock"):
+        print("C Wins")
+        score_bot += 1
+    elif (human == "Rock" and computer == "Scissors") or \
+         (human == "Scissors" and computer == "Paper") or \
+         (human == "Paper" and computer == "Rock"):
+        print("H Wins")
+        score_human += 1
+    else:
+        print("Invalid input, please choose Rock, Paper, Scissors, or 'q' to quit.")
